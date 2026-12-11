@@ -26,12 +26,15 @@ export function parseEnv(raw: NodeJS.ProcessEnv = process.env): AppEnv {
     throw new Error(`Invalid environment configuration: ${formatted}`);
   }
 
+  const normalizeOrigin = (value: string): string => value.trim().replace(/\/+$/, '');
+
   const origins = parsed.data.ALLOWED_ORIGINS.split(',')
-    .map((origin) => origin.trim())
+    .map(normalizeOrigin)
     .filter(Boolean);
 
-  if (parsed.data.CLIENT_URL && !origins.includes(parsed.data.CLIENT_URL)) {
-    origins.push(parsed.data.CLIENT_URL);
+  const normalizedClientUrl = parsed.data.CLIENT_URL ? normalizeOrigin(parsed.data.CLIENT_URL) : '';
+  if (normalizedClientUrl && !origins.includes(normalizedClientUrl)) {
+    origins.push(normalizedClientUrl);
   }
 
   return {

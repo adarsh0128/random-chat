@@ -2,11 +2,12 @@ import cors from 'cors';
 import express from 'express';
 import helmet from 'helmet';
 import { env } from './config/env';
-import { errorHandler, notFoundHandler } from './middleware/error.middleware';
+import { AppError, errorHandler, notFoundHandler } from './middleware/error.middleware';
 import { apiRateLimiter } from './middleware/rate-limit.middleware';
 import routes from './routes';
 
 export function createApp(allowedOrigins: string[] = env.allowedOriginsList) {
+  const normalizedOrigins = allowedOrigins.map((origin) => origin.trim().replace(/\/+$/, ''));
   const app = express();
 
   // Render sits behind a reverse proxy; trust first hop for accurate rate limiting
@@ -28,15 +29,16 @@ export function createApp(allowedOrigins: string[] = env.allowedOriginsList) {
   app.use(
     cors({
       origin: (origin, callback) => {
-        if (!origin && env.NODE_ENV !== 'production') {
+        // Non-CORS requests (e.g. Render /health checks, curl, server-to-server) omit Origin.
+        if (!origin) {
           callback(null, true);
           return;
         }
-        if (origin && allowedOrigins.includes(origin)) {
+        if (normalizedOrigins.includes(origin)) {
           callback(null, true);
           return;
         }
-        callback(new Error('CORS origin not allowed'));
+        callback(new AppError('CORS origin not allowed', 403, 'CORS_NOT_ALLOWED'));
       },
       methods: ['GET', 'POST', 'OPTIONS'],
       allowedHeaders: ['Content-Type'],

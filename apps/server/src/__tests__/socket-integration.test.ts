@@ -3,6 +3,7 @@ import { io as createClient, type Socket } from 'socket.io-client';
 import request from 'supertest';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../app';
+import { env } from '../config/env';
 import { matchmakingService } from '../services/matchmaking.service';
 import { roomService } from '../services/room.service';
 import { sessionService } from '../services/session.service';
@@ -87,6 +88,31 @@ describe('Real-Time Socket.IO, Security & Concurrency Integration', () => {
 
     const getReportsRes = await request(httpServer).get('/api/reports');
     expect(getReportsRes.status).toBe(404);
+  });
+
+  it('allows health checks without Origin in production and rejects disallowed Origins with 403', async () => {
+    const previousEnv = env.NODE_ENV;
+    env.NODE_ENV = 'production';
+    try {
+      const noOriginRes = await request(httpServer).get('/health');
+      expect(noOriginRes.status).toBe(200);
+      expect(noOriginRes.headers['access-control-allow-origin']).toBeUndefined();
+
+      const allowedRes = await request(httpServer)
+        .get('/health')
+        .set('Origin', 'http://localhost:5173');
+      expect(allowedRes.status).toBe(200);
+      expect(allowedRes.headers['access-control-allow-origin']).toBe('http://localhost:5173');
+
+      const disallowedRes = await request(httpServer)
+        .get('/health')
+        .set('Origin', 'https://evil-site.example');
+      expect(disallowedRes.status).toBe(403);
+      expect(disallowedRes.body.code).toBe('CORS_NOT_ALLOWED');
+      expect(disallowedRes.headers['access-control-allow-origin']).toBeUndefined();
+    } finally {
+      env.NODE_ENV = previousEnv;
+    }
   });
 
   it('rejects WebSocket connections from disallowed origins', async () => {
