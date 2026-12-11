@@ -23,7 +23,7 @@ Driftline runs as a decoupled frontend on **Vercel** and a single-instance state
 2. Configure the service:
    - **Root Directory**: `apps/server`
    - **Runtime**: Node
-   - **Build Command**: `npm install && npm run build`
+   - **Build Command**: `npm install --include=dev && npm run build` (ensures TypeScript and `@types/*` devDependencies are installed even when `NODE_ENV=production` is set)
    - **Start Command**: `npm start`
    - **Health Check Path**: `/health`
    - **Instances**: `1`
