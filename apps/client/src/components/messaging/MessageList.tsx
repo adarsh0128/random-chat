@@ -17,15 +17,17 @@ export function MessageList({ messages, partnerTyping }: MessageListProps) {
 
   return (
     <div
-      className="flex-1 space-y-3 overflow-y-auto px-4 py-4 sm:px-6"
+      className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-end space-y-2 overflow-y-auto px-4 py-4 sm:px-6"
       data-testid="message-list"
       aria-live="polite"
     >
-      {messages.map((msg) => (
-        <MessageBubble key={msg.id} message={msg} />
-      ))}
-      {partnerTyping && <TypingIndicator />}
-      <div ref={bottomRef} />
+      <div className="mt-auto space-y-2">
+        {messages.map((msg) => (
+          <MessageBubble key={msg.id} message={msg} />
+        ))}
+        {partnerTyping && <TypingIndicator />}
+        <div ref={bottomRef} />
+      </div>
     </div>
   );
 }

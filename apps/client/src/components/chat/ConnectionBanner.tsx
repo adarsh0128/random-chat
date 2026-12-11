@@ -1,5 +1,4 @@
 import { AlertTriangle, RefreshCw, WifiOff, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import type { ConnectionStatus } from '@/types/chat.types';
 
 interface ConnectionBannerProps {
@@ -20,11 +19,11 @@ export function ConnectionBanner({
   if (connectionStatus === 'reconnecting') {
     return (
       <div
-        className="flex items-center justify-center gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs font-medium text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-300"
+        className="flex items-center justify-center gap-2 border-b border-amber-500/20 bg-amber-950/50 px-4 py-2 text-xs font-medium text-amber-300"
         data-testid="reconnecting-banner"
       >
         <RefreshCw className="h-3.5 w-3.5 animate-spin" />
-        <span>Connection interrupted. Reconnecting to server...</span>
+        <span>Connection interrupted. Reconnecting...</span>
       </div>
     );
   }
@@ -32,16 +31,20 @@ export function ConnectionBanner({
   if (connectionStatus === 'error') {
     return (
       <div
-        className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-200 bg-rose-50 px-4 py-2.5 text-xs text-rose-800 dark:border-rose-900/60 dark:bg-rose-950/50 dark:text-rose-200"
+        className="flex flex-wrap items-center justify-between gap-2 border-b border-rose-500/25 bg-rose-950/60 px-4 py-2 text-xs text-rose-200"
         data-testid="connection-error-banner"
       >
         <div className="flex items-center gap-2">
           <WifiOff className="h-3.5 w-3.5 shrink-0" />
           <span>{connectionError || 'Unable to reach chat server.'}</span>
         </div>
-        <Button type="button" size="sm" variant="destructive" onClick={onRetry}>
-          Retry Connection
-        </Button>
+        <button
+          type="button"
+          onClick={onRetry}
+          className="cursor-pointer rounded-full bg-rose-600 px-3 py-1 text-xs font-medium text-white hover:bg-rose-500"
+        >
+          Retry
+        </button>
       </div>
     );
   }
@@ -49,7 +52,7 @@ export function ConnectionBanner({
   if (errorBanner) {
     return (
       <div
-        className="flex items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/50 dark:text-amber-200"
+        className="flex items-center justify-between gap-2 border-b border-amber-500/20 bg-amber-950/40 px-4 py-2 text-xs text-amber-200"
         data-testid="error-banner"
       >
         <div className="flex items-center gap-2">
@@ -60,7 +63,7 @@ export function ConnectionBanner({
           type="button"
           onClick={onDismissError}
           aria-label="Dismiss alert"
-          className="rounded p-0.5 hover:bg-amber-200/50 dark:hover:bg-amber-900/50"
+          className="cursor-pointer rounded p-0.5 hover:bg-white/10"
         >
           <X className="h-3.5 w-3.5" />
         </button>

@@ -5,15 +5,20 @@ function formatTime(timestamp: number): string {
   return new Date(timestamp).toLocaleTimeString([], {
     hour: '2-digit',
     minute: '2-digit',
+    hour12: false,
   });
 }
 
 export function MessageBubble({ message }: { message: ChatMessage }) {
   if (message.sender === 'system') {
     return (
-      <div className="my-2 flex justify-center px-4">
-        <p className="rounded-full border border-zinc-200/80 bg-zinc-100/80 px-3.5 py-1 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-          {message.content}
+      <div className="my-4 flex flex-col items-center justify-center px-4 text-center">
+        <span className="text-[11px] font-medium text-[#636366]">
+          Today {formatTime(message.timestamp)}
+        </span>
+        <p className="mt-1 text-xs leading-relaxed text-[#636366]">
+          Stay anonymous: no personal info, no links.
+          <span className="block">Tap Next to leave anytime.</span>
         </p>
       </div>
     );
@@ -24,30 +29,24 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
   return (
     <div
       className={cn(
-        'animate-message-in flex flex-col gap-1',
+        'animate-message-in flex flex-col gap-0.5',
         isOwn ? 'items-end' : 'items-start'
       )}
       data-testid={isOwn ? 'message-own' : 'message-stranger'}
     >
       <div
         className={cn(
-          'max-w-[82%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed break-words whitespace-pre-wrap sm:max-w-[70%]',
+          'max-w-[80%] rounded-[20px] px-4 py-2 text-[15px] leading-snug break-words whitespace-pre-wrap sm:max-w-[66%]',
           isOwn
-            ? 'rounded-br-md bg-teal-600 text-white dark:bg-teal-500 dark:text-zinc-950'
-            : 'rounded-bl-md border border-zinc-200 bg-white text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100'
+            ? 'rounded-br-[6px] bg-[#0A84FF] text-white'
+            : 'rounded-bl-[6px] bg-[#262629] text-white'
         )}
       >
         {message.content}
       </div>
-      <div className="flex items-center gap-1.5 px-1 text-[11px] text-zinc-400 dark:text-zinc-500">
-        <span>{isOwn ? 'You' : 'Stranger'}</span>
-        <span>&middot;</span>
-        <span>{formatTime(message.timestamp)}</span>
-        {isOwn && message.status === 'sending' && <span>&middot; Sending</span>}
-        {isOwn && message.status === 'failed' && (
-          <span className="text-rose-500">&middot; Failed</span>
-        )}
-      </div>
+      {isOwn && message.status === 'failed' && (
+        <span className="px-2 text-[11px] text-rose-400">Failed to send</span>
+      )}
     </div>
   );
 }

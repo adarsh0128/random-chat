@@ -1,47 +1,47 @@
 import { EyeOff, KeyRound, Trash2 } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
 
 const PILLARS = [
   {
     icon: KeyRound,
     title: 'No accounts or profiles',
     description:
-      'Skip emails, phone numbers, and usernames. Your session exists only as a temporary in-memory socket connection.',
+      'Skip emails, phone numbers, and usernames. Your session lives only in temporary memory.',
   },
   {
     icon: Trash2,
     title: 'Zero chat history',
     description:
-      'Messages are relayed in real time and never written to a database. Ending a conversation clears it immediately.',
+      'Messages are relayed live in memory and never saved to a database. Leaving clears everything.',
   },
   {
     icon: EyeOff,
-    title: 'Private by architecture',
+    title: 'Anonymous by design',
     description:
-      'Strangers never see your IP address or internal session ID. Only you decide what you type.',
+      'Strangers never see your IP address or private session ID. Text-only worldwide matching.',
   },
 ];
 
 export function PrivacyStrip() {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <div className="grid gap-4 md:grid-cols-3">
+    <section className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
+      <div className="grid gap-4 sm:grid-cols-3">
         {PILLARS.map((item) => {
           const Icon = item.icon;
           return (
-            <Card key={item.title} className="transition-colors hover:border-zinc-300 dark:hover:border-zinc-700">
-              <CardContent className="space-y-3 p-6">
-                <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-teal-200/80 bg-teal-50 text-teal-700 dark:border-teal-900/60 dark:bg-teal-950/60 dark:text-teal-300">
-                  <Icon className="h-4 w-4" />
-                </div>
-                <h2 className="font-display text-base font-semibold text-zinc-900 dark:text-zinc-100">
-                  {item.title}
-                </h2>
-                <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {item.description}
-                </p>
-              </CardContent>
-            </Card>
+            <div
+              key={item.title}
+              className="rounded-2xl border border-black/6 bg-white/80 p-5 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900/70"
+            >
+              <div className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#007AFF]/10 text-[#007AFF] dark:bg-[#0A84FF]/15 dark:text-[#0A84FF]">
+                <Icon className="h-4 w-4" />
+              </div>
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                {item.title}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+                {item.description}
+              </p>
+            </div>
           );
         })}
       </div>

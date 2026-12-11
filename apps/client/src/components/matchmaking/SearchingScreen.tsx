@@ -1,6 +1,4 @@
-import { Radio, X } from 'lucide-react';
-import { WaitingNotice } from '@/components/matchmaking/WaitingNotice';
-import { Button } from '@/components/ui/button';
+import { Globe2 } from 'lucide-react';
 
 interface SearchingScreenProps {
   onCancel: () => void;
@@ -9,39 +7,26 @@ interface SearchingScreenProps {
 export function SearchingScreen({ onCancel }: SearchingScreenProps) {
   return (
     <div
-      className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center"
+      className="flex flex-1 flex-col items-center justify-center bg-black px-6 py-12 text-center"
       data-testid="searching-screen"
     >
-      <div className="relative mb-7 flex h-20 w-20 items-center justify-center">
-        <span className="animate-pulse-ring absolute inset-0 rounded-full bg-teal-500/25" />
-        <div className="relative flex h-14 w-14 items-center justify-center rounded-full border border-teal-200 bg-teal-50 text-teal-700 dark:border-teal-800 dark:bg-teal-950 dark:text-teal-300">
-          <Radio className="h-6 w-6" />
+      <div className="relative mb-5 flex h-16 w-16 items-center justify-center">
+        <span className="animate-pulse-ring absolute inset-0 rounded-full bg-[#0A84FF]/20" />
+        <div className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-[#141417] text-[#0A84FF]">
+          <Globe2 className="h-7 w-7" />
         </div>
       </div>
 
-      <h2 className="font-display text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-        Looking for a stranger...
-      </h2>
-      <p className="mt-2 max-w-sm text-sm text-zinc-500 dark:text-zinc-400">
-        Matching you randomly with someone available right now. Your identity stays completely
-        anonymous.
-      </p>
+      <p className="text-sm text-[#8E8E93]">Looking for a stranger...</p>
 
-      <div className="mt-5">
-        <WaitingNotice />
-      </div>
-
-      <Button
+      <button
         type="button"
-        variant="outline"
-        size="sm"
         onClick={onCancel}
-        className="mt-7"
         data-testid="cancel-search-btn"
+        className="mt-3 cursor-pointer text-[15px] font-medium text-[#0A84FF] transition-opacity hover:opacity-80"
       >
-        <X className="h-4 w-4" />
-        Cancel search
-      </Button>
+        Cancel
+      </button>
     </div>
   );
 }

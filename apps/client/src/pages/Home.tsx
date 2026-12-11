@@ -26,8 +26,8 @@ export function Home() {
   }, []);
 
   return (
-    <PageShell>
-      <HeroSection onlineCount={onlineCount} />
+    <PageShell onlineCount={onlineCount}>
+      <HeroSection />
       <PrivacyStrip />
       <SafetyHighlights />
     </PageShell>

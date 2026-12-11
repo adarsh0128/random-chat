@@ -76,17 +76,17 @@ export function ReportDialog({ disabled = false, onSubmitReport }: ReportDialogP
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button
+        <button
           type="button"
-          variant="ghost"
-          size="sm"
           disabled={disabled}
           data-testid="report-button"
-          className="text-zinc-500 hover:text-rose-600 dark:text-zinc-400 dark:hover:text-rose-400"
+          aria-label="Report stranger"
+          title="Report"
+          className="inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-1 text-xs font-medium text-[#8E8E93] transition-colors hover:bg-white/8 hover:text-rose-400 disabled:opacity-40"
         >
           <Flag className="h-3.5 w-3.5" />
-          <span>Report</span>
-        </Button>
+          <span className="hidden sm:inline">Report</span>
+        </button>
       </DialogTrigger>
 
       <DialogContent data-testid="report-dialog">

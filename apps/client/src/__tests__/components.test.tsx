@@ -12,10 +12,8 @@ describe('Frontend UI components', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Two strangers\./i)).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /Start Chatting/i }).length).toBeGreaterThanOrEqual(
-      1
-    );
+    expect(screen.getByText(/Say hi to/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Start Chatting/i })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /Privacy/i }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByRole('link', { name: /Safety/i }).length).toBeGreaterThanOrEqual(1);
     expect(screen.getByRole('link', { name: /Terms/i })).toBeInTheDocument();

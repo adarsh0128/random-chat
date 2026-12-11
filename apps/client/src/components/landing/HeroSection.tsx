@@ -1,56 +1,46 @@
-import { ArrowRight, Globe2, MessageSquareText } from 'lucide-react';
+import { ShieldCheck, Shuffle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { FlagMarquee } from '@/components/landing/FlagMarquee';
 import { Button } from '@/components/ui/button';
 
-interface HeroSectionProps {
-  onlineCount?: number | null;
-}
-
-export function HeroSection({ onlineCount }: HeroSectionProps) {
+export function HeroSection() {
   return (
-    <section className="mx-auto max-w-4xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pt-24">
-      <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-xs font-medium text-zinc-600 shadow-2xs dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-        <span className="h-2 w-2 rounded-full bg-teal-500" />
-        <span>
-          Worldwide anonymous text chat
-          {typeof onlineCount === 'number' && onlineCount > 0
-            ? ` · ${onlineCount} online now`
-            : ''}
-        </span>
-      </div>
+    <section className="flex flex-col items-center pt-2 pb-16 text-center">
+      <FlagMarquee />
 
-      <h1 className="font-display text-4xl font-bold tracking-tight text-zinc-900 sm:text-6xl dark:text-zinc-50">
-        Two strangers.
-        <span className="block text-teal-600 dark:text-teal-400">Zero trace.</span>
-      </h1>
+      <div className="mx-auto mt-10 max-w-2xl px-4 sm:mt-14 sm:px-6">
+        <h1 className="font-serif text-[3.25rem] leading-[0.98] tracking-tight text-[#111111] sm:text-[5rem] dark:text-zinc-50">
+          Say hi to
+          <span className="block">
+            someone{' '}
+            <em className="italic text-[#007AFF] dark:text-[#0A84FF]">new.</em>
+          </span>
+        </h1>
 
-      <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
-        Start a spontaneous, 1-on-1 text conversation with someone random anywhere in the world.
-        No sign-up, no profiles, no video, and nothing saved when you leave.
-      </p>
+        <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-zinc-500 sm:text-[15px] dark:text-zinc-400">
+          Spontaneous 1-on-1 text conversations with strangers around the world. No accounts, no
+          chat logs, zero trace.
+        </p>
 
-      <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
-        <Button asChild size="lg" className="w-full sm:w-auto">
-          <Link to="/chat?autostart=1" data-testid="hero-start-chat-btn">
-            Start Chatting
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </Button>
-        <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
-          <Link to="/privacy">How Privacy Works</Link>
-        </Button>
-      </div>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <Button asChild size="lg">
+            <Link to="/chat?autostart=1" data-testid="hero-start-chat-btn">
+              <Shuffle className="h-4 w-4" />
+              Start Chatting
+            </Link>
+          </Button>
 
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500 dark:text-zinc-400">
-        <span className="inline-flex items-center gap-1.5">
-          <MessageSquareText className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-          Text-only rooms
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <Globe2 className="h-3.5 w-3.5 text-teal-600 dark:text-teal-400" />
-          Random worldwide pairing
-        </span>
-        <span>Instant Next Stranger &amp; Disconnect</span>
+          <Button asChild variant="dark" size="lg">
+            <Link to="/privacy">
+              <ShieldCheck className="h-4 w-4" />
+              Privacy &amp; Safety
+            </Link>
+          </Button>
+        </div>
+
+        <p className="mx-auto mt-5 max-w-xs text-[11px] leading-relaxed text-zinc-400 dark:text-zinc-500">
+          For ages 18 and up. Keep personal info private and don&apos;t open links from strangers.
+        </p>
       </div>
     </section>
   );

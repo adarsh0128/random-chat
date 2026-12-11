@@ -13,7 +13,7 @@ test.describe('Driftline Anonymous Stranger Chat E2E', () => {
     try {
       // 1. User A opens homepage and clicks Start Chatting -> enters matchmaking queue
       await pageA.goto('/');
-      await expect(pageA.getByText('Two strangers.')).toBeVisible();
+      await expect(pageA.getByText('Say hi to')).toBeVisible();
       await pageA.getByTestId('hero-start-chat-btn').click();
       await expect(pageA).toHaveURL(/\/chat/);
       await expect(pageA.getByTestId('searching-screen')).toBeVisible();
@@ -52,7 +52,7 @@ test.describe('Driftline Anonymous Stranger Chat E2E', () => {
       await pageA.getByTestId('next-stranger-btn').click();
       await expect(pageA.getByTestId('searching-screen')).toBeVisible();
       await expect(pageB.getByTestId('conversation-ended-bar')).toBeVisible();
-      await expect(pageB.getByText('The stranger moved on to a new chat.')).toBeVisible();
+      await expect(pageB.getByText('Stranger moved on to a new chat')).toBeVisible();
 
       await pageB.getByTestId('new-stranger-btn').click();
       await expect(pageA.getByText('Stranger connected')).toBeVisible();
@@ -64,8 +64,8 @@ test.describe('Driftline Anonymous Stranger Chat E2E', () => {
 
       // 6. Disconnect -> both sessions end conversation cleanly
       await pageA.getByTestId('disconnect-btn').click();
-      await expect(pageA.getByText('You ended the conversation.')).toBeVisible();
-      await expect(pageB.getByText('The stranger has disconnected.')).toBeVisible();
+      await expect(pageA.getByText('You ended the conversation')).toBeVisible();
+      await expect(pageB.getByText('Stranger left')).toBeVisible();
     } finally {
       await contextA.close();
       await contextB.close();
