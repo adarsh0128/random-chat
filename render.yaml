@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: driftline-server
+    runtime: node
+    rootDir: apps/server
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    numInstances: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: MAX_CONNECTIONS_PER_IP
+        value: "10"
+      - key: APP_VERSION
+        value: "1.0.0"

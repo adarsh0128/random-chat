@@ -1,0 +1,32 @@
+{
+  "name": "driftline-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Anonymous random stranger text chat platform (MERN + Socket.IO)",
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,magenta \"npm --workspace=apps/server run dev\" \"npm --workspace=apps/client run dev\"",
+    "dev:server": "npm --workspace=apps/server run dev",
+    "dev:client": "npm --workspace=apps/client run dev",
+    "build": "npm --workspace=apps/server run build && npm --workspace=apps/client run build",
+    "build:server": "npm --workspace=apps/server run build",
+    "build:client": "npm --workspace=apps/client run build",
+    "test": "npm --workspace=apps/server run test && npm --workspace=apps/client run test",
+    "test:server": "npm --workspace=apps/server run test",
+    "test:client": "npm --workspace=apps/client run test",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "typecheck": "npm --workspace=apps/server run typecheck && npm --workspace=apps/client run typecheck"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2",
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
